@@ -8,12 +8,14 @@ import PublicIcon from "@mui/icons-material/Public";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import InventoryIcon from "@mui/icons-material/Inventory";
 import MailIcon from "@mui/icons-material/Mail";
+import QrCode2Icon from "@mui/icons-material/QrCode2";
 import PageHero from "../components/PageHero";
 import Reveal from "../components/Reveal";
 import Counter from "../components/Counter";
 import PageTransition from "../components/PageTransition";
 import { glassCardSx, sectionSx } from "../components/styles";
 import usePageTitle from "../hooks/usePageTitle";
+import zelleQr from "../assets/slsra-zelle.webp";
 
 const stats = [
   { to: 15, label: "Student Members" },
@@ -84,10 +86,11 @@ const tiers = [
   },
 ];
 
-const donateOnlineSteps = [
-  "Choose your donation amount and method",
-  "In the instructions box, add your company name + our team name",
-  "Fill out payment information",
+const donateZelleSteps = [
+  "Open your banking app and choose Zelle",
+  "Scan the QR code above, or send to SLSRA",
+  "Enter your donation amount",
+  'Put "Action Robotix Team 25779" in the memo',
 ];
 
 const donateCheckSteps = [
@@ -141,26 +144,27 @@ const SupportUs = () => {
                 </Typography>
                 <Typography variant="body1" sx={{ color: "text.secondary", mb: 3, flexGrow: 1 }}>
                   Donations go through the St. Louis Student Robotics Association (SLSRA) on our behalf. SLSRA
-                  is 501(c)(3) certified, so your donation is tax-deductible. Just note "Action Robotix - Team
-                  25779" with your gift.
+                  is 501(c)(3) certified, so your donation is tax-deductible. Send any amount through Zelle
+                  with the code below, and note "Action Robotix Team 25779" so your gift reaches us.
                 </Typography>
-                <Box sx={{ display: "flex", alignItems: "center", gap: 3, flexWrap: "wrap" }}>
-                  <Button
-                    variant="contained"
-                    color="secondary"
-                    size="large"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    href="https://www.paypal.com/donate?token=KifjwRbbpdFpMUz15_NpA0Io7T5WPVbVbNtohuyC7bCfRHVKS217CCtrgXGbx0FQPPc2szj3snAwzGOt"
-                  >
-                    Donate Now
-                  </Button>
+                <Box sx={{ textAlign: "center" }}>
                   <Box
                     component="img"
-                    src="Images/QRCode.png"
-                    alt="Scan to donate"
-                    sx={{ height: 100, width: 100, borderRadius: 2, border: "1px solid rgba(255,255,255,0.1)", bgcolor: "#fff", p: 0.5 }}
+                    src={zelleQr}
+                    alt="Zelle QR code to send a donation to SLSRA"
+                    sx={{
+                      width: "100%",
+                      maxWidth: 260,
+                      height: "auto",
+                      display: "block",
+                      mx: "auto",
+                      borderRadius: 3,
+                      border: "1px solid rgba(255,255,255,0.14)",
+                    }}
                   />
+                  <Typography variant="body2" sx={{ color: "text.secondary", mt: 2 }}>
+                    Scan with your banking app to send directly to SLSRA.
+                  </Typography>
                 </Box>
               </Box>
             </Reveal>
@@ -411,11 +415,11 @@ const SupportUs = () => {
           <Grid2 size={{ xs: 12, md: 4 }}>
             <Reveal delay={0.1}>
               <Box sx={{ ...glassCardSx, p: 3.5, height: "100%" }}>
-                <FavoriteIcon sx={{ color: "primary.light", fontSize: 32, mb: 1.5 }} />
+                <QrCode2Icon sx={{ color: "primary.light", fontSize: 32, mb: 1.5 }} />
                 <Typography variant="h6" sx={{ mb: 1.5 }}>
-                  Online (Credit / Debit / PayPal)
+                  Zelle (Instant)
                 </Typography>
-                {donateOnlineSteps.map((s, i) => (
+                {donateZelleSteps.map((s, i) => (
                   <Typography key={s} variant="body2" sx={{ color: "text.secondary", mb: 1 }}>
                     {i + 1}. {s}
                   </Typography>
