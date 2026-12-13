@@ -15,6 +15,7 @@ import Reveal from "../components/Reveal";
 import PageTransition from "../components/PageTransition";
 import TiltCard from "../components/TiltCard";
 import Marquee from "../components/Marquee";
+import SponsorsSection from "../components/SponsorsSection";
 import { glassCardSx, sectionSx } from "../components/styles";
 import usePageTitle from "../hooks/usePageTitle";
 
@@ -334,6 +335,9 @@ const MainApp = () => {
           </Grid2>
         </Container>
       </Box>
+
+      {/* SPONSORS */}
+      <SponsorsSection showCta />
 
       {/* SUPPORT CTA */}
       <Box sx={{ ...sectionSx, pb: { xs: 10, md: 14 } }}>

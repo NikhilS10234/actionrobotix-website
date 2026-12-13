@@ -14,6 +14,7 @@ import Reveal from "../components/Reveal";
 import Counter from "../components/Counter";
 import PageTransition from "../components/PageTransition";
 import { glassCardSx, sectionSx } from "../components/styles";
+import SponsorsSection from "../components/SponsorsSection";
 import usePageTitle from "../hooks/usePageTitle";
 import zelleQr from "../assets/slsra-zelle.webp";
 
@@ -30,15 +31,6 @@ const reasons = [
   { icon: <PublicIcon />, title: "Community Impact", desc: "From the Magic House to local schools, donations fund our outreach events." },
 ];
 
-const sponsors = [
-  "Gene Haas Foundation",
-  "Hunt Family Foundation",
-  "MiSUMi",
-  "Kansas City Chiefs",
-  "Polymaker",
-  "SendCutSend",
-  "St. Louis Cardinals Care Community Fund",
-];
 
 const expenses = [
   ["Outreach Supplies", "$1,000"],
@@ -240,43 +232,7 @@ const SupportUs = () => {
     </Box>
 
     {/* OUR SPONSORS */}
-    <Box sx={sectionSx}>
-      <Container maxWidth="lg">
-        <Reveal>
-          <Box sx={{ textAlign: "center", mb: 5 }}>
-            <Typography variant="overline" sx={{ color: "secondary.main", fontWeight: 700, letterSpacing: 2 }}>
-              THANK YOU
-            </Typography>
-            <Typography variant="h3" sx={{ mt: 1, mb: 1.5 }}>
-              Our Sponsors
-            </Typography>
-            <Typography variant="body1" sx={{ color: "text.secondary", maxWidth: 640, mx: "auto" }}>
-              These organizations make our season possible. Special credit to SendCutSend and Polymaker,
-              parts of our robot are literally built around their donated materials and services.
-            </Typography>
-          </Box>
-        </Reveal>
-        <Reveal>
-          <Box sx={{ display: "flex", gap: 1.5, flexWrap: "wrap", justifyContent: "center" }}>
-            {sponsors.map((s) => (
-              <Chip
-                key={s}
-                label={s}
-                sx={{
-                  px: 1,
-                  py: 2.4,
-                  fontSize: "0.95rem",
-                  fontWeight: 600,
-                  bgcolor: "rgba(255,255,255,0.05)",
-                  border: "1px solid rgba(255,255,255,0.1)",
-                  color: "text.primary",
-                }}
-              />
-            ))}
-          </Box>
-        </Reveal>
-      </Container>
-    </Box>
+    <SponsorsSection />
 
     {/* BUDGET */}
     <Box sx={sectionSx}>
